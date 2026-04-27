@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 30% 98%;
+    --foreground: 20 15% 25%;
+
+    --card: 35 40% 97%;
+    --card-foreground: 20 15% 25%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 15% 25%;
+
+    --primary: 350 25% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 35 35% 92%;
+    --secondary-foreground: 20 15% 30%;
+
+    --muted: 35 20% 94%;
+    --muted-foreground: 20 10% 55%;
+
+    --accent: 38 45% 85%;
+    --accent-foreground: 20 15% 25%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 35 25% 88%;
+    --input: 35 25% 88%;
+    --ring: 350 25% 55%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    --wedding-blush: #f5e6e0;
+    --wedding-rose: #c9858a;
+    --wedding-gold: #c8a97e;
+    --wedding-cream: #fdf9f2;
+    --wedding-dark: #3d2e2e;
+    --wedding-muted: #8a7070;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Golos Text", sans-serif;
+    background-color: var(--wedding-cream);
+    color: var(--wedding-dark);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Cormorant Garamond", serif;
+  }
+
+  .section-padding {
+    @apply py-20 px-6 md:px-12 lg:px-24;
+  }
+
+  .divider-ornament {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    justify-content: center;
+  }
+
+  .divider-ornament::before,
+  .divider-ornament::after {
+    content: "";
+    flex: 1;
+    max-width: 80px;
+    height: 1px;
+    background: var(--wedding-gold);
+    opacity: 0.5;
+  }
+
+  .fade-up-1 {
+    animation: fade-up 0.8s ease-out 0.1s both;
+  }
+  .fade-up-2 {
+    animation: fade-up 0.8s ease-out 0.3s both;
+  }
+  .fade-up-3 {
+    animation: fade-up 0.8s ease-out 0.5s both;
+  }
+  .fade-up-4 {
+    animation: fade-up 0.8s ease-out 0.7s both;
+  }
+  .fade-up-5 {
+    animation: fade-up 0.8s ease-out 0.9s both;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.nav-link {
+  position: relative;
+  font-family: "Golos Text", sans-serif;
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--wedding-dark);
+  transition: color 0.3s ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--wedding-gold);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.btn-wedding {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 36px;
+  background: transparent;
+  border: 1px solid var(--wedding-gold);
+  color: var(--wedding-dark);
+  font-family: "Golos Text", sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-wedding:hover {
+  background: var(--wedding-gold);
+  color: #fff;
+}
+
+.btn-wedding-filled {
+  background: var(--wedding-rose);
+  border-color: var(--wedding-rose);
+  color: #fff;
+}
+
+.btn-wedding-filled:hover {
+  background: #b8737a;
+  border-color: #b8737a;
+}
+
+.card-wedding {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(200, 169, 126, 0.2);
+}
